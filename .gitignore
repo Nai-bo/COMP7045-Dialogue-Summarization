@@ -15,3 +15,7 @@ bart-samsum-final/
 # Output folders
 outputs/
 wandb/
+
+# Local Python and browser test artifacts
+.venv/
+.pytest_cache/

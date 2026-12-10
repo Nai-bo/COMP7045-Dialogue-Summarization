@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>Dialogue Brief · SAMSum 对话摘要工作台</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a href="/" class="brand" aria-label="SAMSum 首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>SAMSum</span>
+      </a>
+      <div class="masthead-actions">
+        <span id="service" class="service" role="status"><i></i><span>检查服务中</span></span>
+        <a class="docs-link" href="/docs" target="_blank" rel="noopener">API 文档 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-text">
+        <h1 id="page-title">对话摘要工作台</h1>
+        <p>粘贴英文多人对话，提炼主要信息。</p>
+      </div>
+      <div class="intro-art" aria-hidden="true">
+        <div class="message-stack">
+          <div class="message-line"><i></i><b></b><b></b></div>
+          <div class="message-line"><i></i><b></b><b></b></div>
+          <div class="message-line"><i></i><b></b><b></b></div>
+        </div>
+        <span class="art-arrow">→</span>
+        <div class="art-brief"><i></i><b></b><b></b><b></b></div>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <form id="summary-form" class="panel input-panel">
+        <div class="panel-heading">
+          <div class="panel-title"><span class="heading-icon icon-chat" aria-hidden="true"></span><h2>原始对话</h2></div>
+          <details id="examples" class="example-menu">
+            <summary class="quiet-button">载入示例 <span aria-hidden="true">⌄</span></summary>
+            <div class="example-choices">
+              <button type="button" data-example="release">支付测试</button>
+              <button type="button" data-example="meeting">约定见面</button>
+              <button type="button" data-example="wallet">寻找钱包</button>
+              <button type="button" data-example="cookies">分享饼干</button>
+            </div>
+          </details>
+        </div>
+
+        <div class="editor">
+          <label class="visually-hidden" for="dialogue">英文对话</label>
+          <textarea id="dialogue" name="dialogue" placeholder="Maya: Is the release still on for Thursday?&#10;Leo: Yes, I’ll finish testing by Wednesday noon." maxlength="20000" spellcheck="false" required aria-describedby="editor-note"></textarea>
+          <div class="editor-footer" id="editor-note">
+            <span id="counter">0 / 20,000 字符</span>
+            <button id="clear" type="button" class="text-button" disabled>清空</button>
+          </div>
+        </div>
+
+        <details class="options">
+          <summary>评估选项</summary>
+          <label for="reference">参考摘要 <span>选填，用于计算 ROUGE</span></label>
+          <textarea id="reference" rows="2" maxlength="5000" placeholder="粘贴英文参考摘要"></textarea>
+          <label id="sentences-label" for="sentences" hidden>TextRank 输出句数</label>
+          <input type="number" id="sentences" value="3" min="1" max="6" required hidden disabled>
+        </details>
+
+        <div class="form-actions">
+          <div class="model-picker">
+            <label for="model">推理模型</label>
+            <select id="model">
+              <option value="bart">BART · 微调模型</option>
+              <option value="textrank">TextRank · 基线</option>
+            </select>
+          </div>
+          <button id="generate" class="primary-button" type="submit" disabled>
+            <span class="button-label">生成摘要</span><span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </form>
+
+      <section id="result-panel" class="panel result-panel" aria-labelledby="result-title">
+        <div class="panel-heading">
+          <div class="panel-title"><span class="heading-icon icon-page" aria-hidden="true"></span><h2 id="result-title">摘要结果</h2></div>
+          <button id="copy" type="button" class="quiet-button" disabled>复制摘要</button>
+        </div>
+        <div id="result-surface" class="result-surface" data-state="empty">
+          <div id="result-placeholder" class="result-placeholder">
+            <span class="placeholder-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            <p id="placeholder-text">摘要将在这里显示</p>
+          </div>
+          <div id="result-content" class="result-content" hidden>
+            <p id="summary" lang="en"></p>
+            <p id="result-note" class="result-note" hidden></p>
+          </div>
+        </div>
+        <div id="rouge" class="rouge" hidden aria-label="ROUGE 指标"></div>
+        <dl class="result-metrics">
+          <div><dt>实际模型</dt><dd id="model-result">—</dd></div>
+          <div><dt>推理耗时</dt><dd id="latency-result">—</dd></div>
+          <div><dt>摘要词数</dt><dd id="words-result">—</dd></div>
+        </dl>
+        <p id="result-status" class="visually-hidden" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+    <footer class="workspace-footer">
+      <span>SAMSum 对话摘要</span>
+      <span class="shortcut"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> 生成摘要</span>
+    </footer>
+  </main>
+</body>
+</html>
