@@ -1,6 +1,6 @@
 # 基于 SAMSum 的对话摘要
 
-COMP7045 自然语言处理与大语言模型课程项目。输入一段英文多人对话，提取关键信息并生成简洁摘要。
+自然语言处理与大语言模型项目。输入一段英文多人对话，提取关键信息并生成简洁摘要。
 
 原实验比较了抽取式 TextRank 基线和在 SAMSum 上微调的 `facebook/bart-large-cnn`。来自 [SAMSum 数据集](https://huggingface.co/datasets/knkarthick/samsum) 的训练集、验证集和测试集分别包含 14,731、818 和 819 条对话。
 
