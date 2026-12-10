@@ -26,7 +26,7 @@
 ## 项目文件
 
 - [原始实验 Notebook](COMP7045_Mini_Project.ipynb)
-- [项目报告](COMP7045_report.pdf)与[答辩幻灯片](COMP7045_presentation.pdf)
+- [项目报告](https://github.com/Nai-bo/COMP7045-Dialogue-Summarization/raw/refs/heads/main/COMP7045_report.pdf)与[答辩幻灯片](https://github.com/Nai-bo/COMP7045-Dialogue-Summarization/raw/refs/heads/main/COMP7045_presentation.pdf)
 - [工作台代码与操作说明](demo/README.md)
 
 ## 运行原 Notebook
