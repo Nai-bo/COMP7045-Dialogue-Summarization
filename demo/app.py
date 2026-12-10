@@ -32,8 +32,8 @@ BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
 
 app = FastAPI(
-    title="Dialogue Brief",
-    description="A small SAMSum-style dialogue summarization service.",
+    title="SAMSum 对话摘要 API",
+    description="对英文多人对话生成摘要，支持 BART、TextRank 和可选的 ROUGE 评分。",
     version="0.1.0",
 )
 
@@ -60,7 +60,7 @@ def index() -> FileResponse:
     return FileResponse(STATIC_DIR / "index.html")
 
 
-@app.get("/api/health", response_model=HealthResponse)
+@app.get("/api/health", response_model=HealthResponse, summary="查询服务状态")
 def health() -> HealthResponse:
     return HealthResponse(
         status="ok",
@@ -71,11 +71,11 @@ def health() -> HealthResponse:
     )
 
 
-@app.post("/api/summarize", response_model=SummarizeResponse)
+@app.post("/api/summarize", response_model=SummarizeResponse, summary="生成对话摘要")
 def summarize(payload: SummarizeRequest) -> SummarizeResponse:
     text = payload.text.strip()
     if not text:
-        raise HTTPException(status_code=400, detail="Conversation cannot be empty.")
+        raise HTTPException(status_code=400, detail="对话不能为空。")
 
     started = perf_counter()
     requested_mode = payload.mode

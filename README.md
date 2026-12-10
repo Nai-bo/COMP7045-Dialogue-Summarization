@@ -1,38 +1,40 @@
-# Dialogue Summarization on SAMSum
+# 基于 SAMSum 的对话摘要
 
-COMP7045 Natural Language Processing & Large Language Model project. The task is to summarize a multi-speaker English conversation as a short piece of text.
+COMP7045 自然语言处理与大语言模型课程项目。输入一段英文多人对话，提取关键信息并生成简洁摘要。
 
-The original notebook compares an extractive TextRank baseline with `facebook/bart-large-cnn` fine-tuned on SAMSum. The [SAMSum dataset](https://huggingface.co/datasets/knkarthick/samsum) provides 14,731 training, 818 validation, and 819 test examples.
+原实验比较了抽取式 TextRank 基线和在 SAMSum 上微调的 `facebook/bart-large-cnn`。来自 [SAMSum 数据集](https://huggingface.co/datasets/knkarthick/samsum) 的训练集、验证集和测试集分别包含 14,731、818 和 819 条对话。
 
-## Demo
+## 交互演示
 
-[Dialogue Brief](demo/README.md) is an interactive workspace for pasting a conversation, running BART or TextRank, and copying the summary. It reports the model used, latency, and optional ROUGE scores against a reference. The demo includes a FastAPI endpoint, a responsive web UI, a Gradio page, and a Dockerfile.
+在工作台中粘贴英文对话或载入示例，选择 BART 或 TextRank 后生成摘要。页面显示实际推理模型和耗时，支持复制摘要。填写参考摘要后，还可以查看 ROUGE 评分。项目提供 FastAPI 接口、适配手机的网页、Gradio 演示页和 Dockerfile。
 
-![The Dialogue Brief workspace showing a BART-generated summary](demo/docs/workspace.png)
+![SAMSum 对话摘要工作台的 BART 实测截图](demo/docs/workspace.png)
 
-[Local setup, Docker, and API examples](demo/README.md)
+[本机启动、Docker 和 API 操作说明](demo/README.md)
 
-## Notebook results
+## 原实验结果
 
-The original notebook evaluated the first 200 test conversations. The table reports mean per-example ROUGE F1 on a 0–100 scale.
+原 Notebook 使用测试集前 200 条对话做对比。表中分数为逐条计算 ROUGE F1、取平均后乘以 100 的结果。
 
-| Model | ROUGE-1 | ROUGE-2 | ROUGE-L |
+| 模型 | ROUGE-1 | ROUGE-2 | ROUGE-L |
 |---|---:|---:|---:|
-| TextRank baseline | 28.72 | 7.94 | 22.20 |
-| Fine-tuned BART | 51.03 | 25.80 | 41.04 |
+| TextRank 基线 | 28.72 | 7.94 | 22.20 |
+| 全参微调 BART | 51.03 | 25.80 | 41.04 |
 
-The notebook covers data exploration, an extractive baseline, BART fine-tuning, checkpoint selection, generation, and qualitative error analysis.
+原 Notebook 涵盖数据探索、TextRank 基线、BART 微调、权重选择、摘要生成和错误案例分析。
 
-## Repository contents
+## 项目文件
 
-- [Original notebook](COMP7045_Mini_Project.ipynb)
-- [Project report](COMP7045_report.pdf) and [presentation](COMP7045_presentation.pdf)
-- [Demo implementation and instructions](demo/README.md)
+- [原始实验 Notebook](COMP7045_Mini_Project.ipynb)
+- [项目报告](COMP7045_report.pdf)与[答辩幻灯片](COMP7045_presentation.pdf)
+- [工作台代码与操作说明](demo/README.md)
 
-## Notebook setup
+## 运行原 Notebook
+
+在仓库根目录安装实验依赖。
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-Open `COMP7045_Mini_Project.ipynb` in Jupyter or Colab. Use a GPU runtime for the BART fine-tuning cells.
+用 Jupyter 或 Colab 打开 `COMP7045_Mini_Project.ipynb`。运行 BART 微调单元时，请选择 GPU 环境。

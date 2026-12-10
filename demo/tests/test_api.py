@@ -10,7 +10,7 @@ def test_home_page_is_served():
     response = client.get("/")
 
     assert response.status_code == 200
-    assert "Dialogue Brief" in response.text
+    assert "对话摘要工作台" in response.text
 
 
 def test_health_reports_textrank_ready():
